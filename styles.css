@@ -316,6 +316,10 @@ h1, h2, h3 {
 .app-card.tazza .tazza-text { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
 .app-card.tazza .index { color: var(--tg-crema); }
 .app-card.tazza .pill.next { border-color: var(--tg-accent); color: var(--tg-accent); }
+/* Side-by-side layout: pin the pill to the card's top-right corner, like the other cards. */
+@media (min-width: 861px) {
+  .app-card.tazza .pill.next { position: absolute; top: clamp(1.5rem, 4vw, 2.5rem); right: clamp(1.5rem, 4vw, 2.5rem); }
+}
 .app-card.tazza h3 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0.25rem 0 0; color: var(--tg-ink); }
 .app-card.tazza h3 em { font-style: italic; color: var(--tg-crema); }
 .app-card.tazza .tagline { font-family: var(--serif); font-size: 1.15rem; color: var(--tg-ink); }
