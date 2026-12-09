@@ -89,6 +89,14 @@
         <p><strong>Diagnostics from Apple.</strong> If you choose to share analytics with app developers in your device settings, Apple may provide us with aggregated usage statistics and crash reports that do not identify you. We use them only to fix problems and improve our apps.</p>
         <p>Each app's App Store page also includes an “App Privacy” summary.</p>
 
+        <h3 id="app-questlight">Questlight</h3>
+        <!-- Keep in step with Questlight's proxy (questlight-proxy on Cloudflare Workers) and its App Privacy answers. -->
+        <p><strong>What it uses:</strong> Your Steam ID, profile name and picture, and your Steam game library (games, playtime, when you last played), from your public Steam profile. You sign in on Steam's own page, so we never see your Steam password. If your Steam "Game details" are private, Questlight can't see your library.</p>
+        <p><strong>Where it's stored:</strong> On your device. The app asks Steam through our small server at Cloudflare, which adds our Steam key and passes the answer back. That server doesn't store your data or keep logs; Cloudflare caches answers briefly (your profile for up to an hour, your library for up to five minutes) so repeated requests don't reach Steam again.</p>
+        <p><strong>Who it's shared with:</strong> Valve, through the Steam Web API, to fetch your library and the store's details about your games (Steam Deck ratings, genres, review scores). Cover images load straight from Steam's image server. No one else.</p>
+        <p><strong>How long we keep it:</strong> We don't keep it. Your library stays on your device until you sign out or delete the app.</p>
+        <p>Questlight is not affiliated with or endorsed by Valve Corporation.</p>
+
         <!-- EDIT: add one section per app as it launches. Template:
 
         <h3 id="app-NAME">[App name]</h3>

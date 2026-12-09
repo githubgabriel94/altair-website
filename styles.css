@@ -407,6 +407,67 @@ h1, h2, h3 {
 
 .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; font-size: 0.95rem; color: var(--ink-soft); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+/* ---------- Questlight card ----------
+   Same layout as Tazza Giusta's card, in Questlight's own dark palette and periwinkle accent. */
+
+.app-card.questlight {
+  --ql-bg: #0B0C10;
+  --ql-surface: #15171E;
+  --ql-line: #22252F;
+  --ql-ink: #F1F2F6;
+  --ql-muted: #8B90A3;
+  --ql-accent: #9AA6FF;
+
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--ql-ink);
+  background:
+    radial-gradient(60% 90% at 88% 50%, #1E2240 0%, transparent 70%),
+    linear-gradient(180deg, var(--ql-surface), var(--ql-bg));
+  border-color: var(--ql-line);
+  overflow: hidden;
+}
+.app-card.questlight .ql-text { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.app-card.questlight .index { color: var(--ql-accent); }
+.app-card.questlight .pill.next { border-color: var(--ql-accent); color: var(--ql-accent); }
+@media (min-width: 861px) {
+  .app-card.questlight .pill.next { position: absolute; top: clamp(1.5rem, 4vw, 2.5rem); right: clamp(1.5rem, 4vw, 2.5rem); }
+}
+.app-card.questlight h3 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0.25rem 0 0; color: var(--ql-ink); letter-spacing: -0.01em; }
+.app-card.questlight .tagline { font-size: 1.15rem; font-weight: 600; color: var(--ql-ink); }
+.app-card.questlight p { color: var(--ql-muted); max-width: 34rem; }
+.app-card.questlight a { color: var(--ql-accent); }
+
+.ql-features { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0.25rem 0 0; padding: 0; }
+.ql-features li {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  color: var(--ql-ink);
+  background: rgba(154, 166, 255, 0.12);
+  border: 1px solid rgba(154, 166, 255, 0.3);
+}
+.app-card.questlight .ql-meta { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--ql-muted); }
+
+.ql-art img {
+  width: clamp(120px, 18vw, 168px);
+  height: auto;
+  border-radius: 22.37%;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(241, 242, 246, 0.08);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ql-art img { transition: transform 0.4s ease; }
+  .app-card.questlight:hover .ql-art img { transform: rotate(-4deg) scale(1.03); }
+}
+
+/* Small print on an app page, such as a trademark notice. */
+.fine-print { font-size: 0.85rem; color: var(--ink-soft); }
+
 .site-footer p { margin: 0; }
 .site-footer ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
 .site-footer a { color: var(--ink-soft); }
@@ -420,6 +481,8 @@ h1, h2, h3 {
   .apps { grid-template-columns: 1fr; }
   .app-card.tazza { grid-template-columns: 1fr; gap: 1.25rem; }
   .tazza-art { order: -1; }
+  .app-card.questlight { grid-template-columns: 1fr; gap: 1.25rem; }
+  .ql-art { order: -1; }
   .facts { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 
